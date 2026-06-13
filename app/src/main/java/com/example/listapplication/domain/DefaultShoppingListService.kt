@@ -1,8 +1,6 @@
 package com.example.listapplication.domain
 
-class DefaultShoppingListService(
-    private val repository: ShoppingListRepository
-) : ShoppingListService {
+class DefaultShoppingListService(private val repository: ShoppingListRepository) : ShoppingListService {
 
     override suspend fun getItems(): List<ShoppingItem> = repository.getItems()
 

@@ -3,9 +3,7 @@ package com.example.listapplication.data
 import com.example.listapplication.domain.ShoppingItem
 import com.example.listapplication.domain.ShoppingListRepository
 
-class RoomShoppingListRepository(
-    private val shoppingItemDao: ShoppingItemDao
-) : ShoppingListRepository {
+class RoomShoppingListRepository(private val shoppingItemDao: ShoppingItemDao) : ShoppingListRepository {
     override suspend fun getItems(): List<ShoppingItem> {
         return shoppingItemDao.getItems().map(ShoppingItemEntity::toDomain)
     }

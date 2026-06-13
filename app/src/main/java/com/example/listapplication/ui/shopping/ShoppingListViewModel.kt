@@ -11,9 +11,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
-class ShoppingListViewModel(
-    private val shoppingListService: ShoppingListService
-) : ViewModel() {
+class ShoppingListViewModel(private val shoppingListService: ShoppingListService) : ViewModel() {
     private val operationMutex = Mutex()
 
     var items by mutableStateOf(emptyList<ShoppingItem>())
