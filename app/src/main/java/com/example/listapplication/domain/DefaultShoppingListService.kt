@@ -4,9 +4,9 @@ class DefaultShoppingListService(
     private val repository: ShoppingListRepository
 ) : ShoppingListService {
 
-    override fun getItems(): List<ShoppingItem> = repository.getItems()
+    override suspend fun getItems(): List<ShoppingItem> = repository.getItems()
 
-    override fun addItem(name: String): List<ShoppingItem> {
+    override suspend fun addItem(name: String): List<ShoppingItem> {
         val normalizedName = name.trim()
         if (normalizedName.isEmpty()) return getItems()
 
@@ -16,7 +16,7 @@ class DefaultShoppingListService(
         }
     }
 
-    override fun renameItem(id: Long, name: String): List<ShoppingItem> {
+    override suspend fun renameItem(id: Long, name: String): List<ShoppingItem> {
         val normalizedName = name.trim()
         if (normalizedName.isEmpty()) return getItems()
 
@@ -27,7 +27,7 @@ class DefaultShoppingListService(
         }
     }
 
-    override fun setCompleted(id: Long, isCompleted: Boolean): List<ShoppingItem> {
+    override suspend fun setCompleted(id: Long, isCompleted: Boolean): List<ShoppingItem> {
         return updateItems { items ->
             items.map { item ->
                 if (item.id == id) item.copy(isCompleted = isCompleted) else item
@@ -35,11 +35,13 @@ class DefaultShoppingListService(
         }
     }
 
-    override fun deleteItem(id: Long): List<ShoppingItem> {
+    override suspend fun deleteItem(id: Long): List<ShoppingItem> {
         return updateItems { items -> items.filterNot { it.id == id } }
     }
 
-    private fun updateItems(transform: (List<ShoppingItem>) -> List<ShoppingItem>): List<ShoppingItem> {
+    private suspend fun updateItems(
+        transform: (List<ShoppingItem>) -> List<ShoppingItem>
+    ): List<ShoppingItem> {
         val updatedItems = transform(repository.getItems())
         repository.saveItems(updatedItems)
         return updatedItems

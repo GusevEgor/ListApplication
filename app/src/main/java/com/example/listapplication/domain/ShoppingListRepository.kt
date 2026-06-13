@@ -1,7 +1,7 @@
 package com.example.listapplication.domain
 
 interface ShoppingListRepository {
-    fun getItems(): List<ShoppingItem>
+    suspend fun getItems(): List<ShoppingItem>
 
-    fun saveItems(items: List<ShoppingItem>)
+    suspend fun saveItems(items: List<ShoppingItem>)
 }

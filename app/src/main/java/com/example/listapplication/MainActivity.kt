@@ -5,7 +5,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.listapplication.data.SharedPreferencesShoppingListRepository
+import com.example.listapplication.data.RoomShoppingListRepository
+import com.example.listapplication.data.ShoppingListDatabase
 import com.example.listapplication.domain.DefaultShoppingListService
 import com.example.listapplication.ui.shopping.ShoppingListScreen
 import com.example.listapplication.ui.shopping.ShoppingListViewModel
@@ -17,7 +18,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        val repository = SharedPreferencesShoppingListRepository(applicationContext)
+        val database = ShoppingListDatabase.getInstance(applicationContext)
+        val repository = RoomShoppingListRepository(database.shoppingItemDao())
         val service = DefaultShoppingListService(repository)
         val viewModelFactory = ShoppingListViewModelFactory(service)
 
